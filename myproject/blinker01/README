@@ -10,3 +10,14 @@ I dont have the flashing figured out yet, just jtag via openocd to sram
 so the sram version is here, see top level readme for loading and
 running.
 
+Build and run (SRAM) with OpenOCD + gdb, tested on this board:
+
+    make                    # builds the gcc SRAM image
+    openocd -f ../msp.cfg   # in another terminal
+    arm-none-eabi-gdb blinker01.gcc.thumb.sram.elf
+    (gdb) ram               # load and start; LED1 (P1.0) blinks
+
+The flash image is still available as
+"make blinker01.gcc.thumb.flash.bin"; OpenOCD's built-in "msp432" flash
+driver can program it.
+

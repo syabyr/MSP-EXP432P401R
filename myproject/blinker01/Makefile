@@ -1,5 +1,5 @@
 
-ARMGNU = /Applications/ti/ccsv6/tools/compiler/gcc-arm-none-eabi-4_9-2015q3/bin/arm-none-eabi
+ARMGNU = arm-none-eabi
 
 AOPS = --warn --fatal-warnings -mcpu=cortex-m4
 COPS = -Wall -Werror -O2 -nostdlib -nostartfiles -ffreestanding  -mcpu=cortex-m4
@@ -7,12 +7,13 @@ COPS = -Wall -Werror -O2 -nostdlib -nostartfiles -ffreestanding  -mcpu=cortex-m4
 LOPS = -Wall -m32 -emit-llvm -target arm-none-eabi -mcpu=cortex-m4 -mthumb
 LLCOPS = -march=thumb -mcpu=cortex-m4
 #LLCOPS = -mcpu=cortex-m0
-COPS = -Wall  -O2 -nostdlib -nostartfiles -ffreestanding
 OOPS = -std-compile-opts
 
 gcc : blinker01.gcc.thumb.sram.bin
 
-all : gcc clang
+# The clang path needs the legacy LLVM 3.5 toolchain (llc-mp-3.5, opt),
+# which is not available on a normal machine, so only gcc is built by default.
+all : gcc
 
 clang : blinker01.clang.thumb.norm.flash.bin blinker01.clang.thumb.opt.flash.bin blinker01.clang.thumb.norm.sram.bin blinker01.clang.thumb.opt.sram.bin 
 

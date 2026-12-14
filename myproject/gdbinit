@@ -1,9 +1,15 @@
 target remote localhost:3333
 
+# Load and run an SRAM image linked at 0x01000000.  Start gdb with the
+# example's SRAM elf on the command line, then:
+#   arm-none-eabi-gdb blinker01/blinker01.gcc.thumb.sram.elf
+#   (gdb) source gdbinit
+#   (gdb) ram
+#
+# _start sets SP itself and then calls notmain, so only PC needs to be set.
 define ram
-monitor reset
-monitor soft_reset_halt
-load main.axf
-monitor reg pc 0x100000f1
-monitor resume
+  monitor halt
+  load
+  monitor reg pc 0x01000001
+  monitor resume
 end
