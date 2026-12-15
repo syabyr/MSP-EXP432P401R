@@ -1,5 +1,5 @@
 
-ARMGNU = /Applications/ti/ccsv6/tools/compiler/gcc-arm-none-eabi-4_9-2015q3/bin/arm-none-eabi
+ARMGNU = arm-none-eabi
 
 AOPS = --warn --fatal-warnings -mcpu=cortex-m4
 COPS = -Wall -Werror -O2 -nostdlib -nostartfiles -ffreestanding  -mcpu=cortex-m4
